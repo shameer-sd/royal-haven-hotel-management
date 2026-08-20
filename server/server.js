@@ -1,13 +1,12 @@
+require("dotenv").config();
 const adminRoutes = require("./routes/adminRoutes");
 const express = require("express");
 const cors = require("cors");
-const dotenv = require("dotenv");
 const roomRoutes = require("./routes/roomRoutes");
 const bookingRoutes = require("./routes/bookingRoutes");
 
 const connectDB = require("./config/db");
 
-dotenv.config();
 
 connectDB();
 
