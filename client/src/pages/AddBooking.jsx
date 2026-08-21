@@ -46,7 +46,7 @@ function AddBooking() {
             const token = localStorage.getItem("token");
 
             const response = await fetch(
-                "http://localhost:8090/api/rooms",
+                `${import.meta.env.VITE_API_URL}/api/rooms`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`,
@@ -138,7 +138,7 @@ function AddBooking() {
             const token = localStorage.getItem("token");
 
             const response = await fetch(
-                "http://localhost:8090/api/bookings/add",
+                `${import.meta.env.VITE_API_URL}/api/bookings/add`,
                 {
                     method: "POST",
                     headers: {

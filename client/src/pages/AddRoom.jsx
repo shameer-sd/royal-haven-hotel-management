@@ -17,7 +17,7 @@ function AddRoom() {
             const token = localStorage.getItem("token");
 
             const response = await fetch(
-                "http://localhost:8090/api/rooms/add",
+                `${import.meta.env.VITE_API_URL}/api/rooms/add`,
                 {
                     method: "POST",
                     headers: {

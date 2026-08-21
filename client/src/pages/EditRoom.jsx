@@ -20,7 +20,7 @@ function EditRoom() {
                 const token = localStorage.getItem("token");
 
                 const response = await fetch(
-                    `http://localhost:8090/api/rooms/${id}`,
+                    `${import.meta.env.VITE_API_URL}/api/rooms/${id}`,
                     {
                         headers: {
                             Authorization: `Bearer ${token}`,
@@ -64,7 +64,7 @@ function EditRoom() {
             const token = localStorage.getItem("token");
 
             const response = await fetch(
-                `http://localhost:8090/api/rooms/${id}`,
+                `${import.meta.env.VITE_API_URL}/api/rooms/${id}`,
                 {
                     method: "PUT",
                     headers: {

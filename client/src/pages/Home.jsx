@@ -26,7 +26,9 @@ function Home() {
   useEffect(() => {
     const fetchRooms = async () => {
       try {
-        const response = await fetch("http://localhost:8090/api/rooms");
+        const response = await fetch(
+          `${import.meta.env.VITE_API_URL}/api/rooms`
+        );
         const data = await response.json();
         if (response.ok) {
           // Keep only Available rooms for booking preview on landing page
@@ -135,8 +137,8 @@ function Home() {
                 key={type}
                 onClick={() => setFilterType(type)}
                 className={`px-5 py-2 rounded-full text-sm font-semibold tracking-wide border transition duration-200 cursor-pointer ${filterType === type
-                    ? "bg-amber-500 text-slate-950 border-amber-500 font-bold"
-                    : "bg-slate-800 text-slate-300 border-slate-700 hover:text-white hover:border-slate-600"
+                  ? "bg-amber-500 text-slate-950 border-amber-500 font-bold"
+                  : "bg-slate-800 text-slate-300 border-slate-700 hover:text-white hover:border-slate-600"
                   }`}
               >
                 {type}
@@ -177,10 +179,10 @@ function Home() {
                   </div>
                   {/* Status Badge */}
                   <div className={`absolute top-4 left-4 font-semibold px-3 py-1 rounded-lg text-xs shadow-md ${room.status === "Available"
-                      ? "bg-emerald-600/90 text-white"
-                      : room.status === "Booked"
-                        ? "bg-amber-600/90 text-white"
-                        : "bg-red-600/90 text-white"
+                    ? "bg-emerald-600/90 text-white"
+                    : room.status === "Booked"
+                      ? "bg-amber-600/90 text-white"
+                      : "bg-red-600/90 text-white"
                     }`}>
                     {room.status}
                   </div>

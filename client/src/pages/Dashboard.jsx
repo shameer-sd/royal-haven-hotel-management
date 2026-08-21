@@ -18,7 +18,7 @@ function Dashboard() {
         const token = localStorage.getItem("token");
 
         const roomResponse = await fetch(
-          "http://localhost:8090/api/rooms",
+          `${import.meta.env.VITE_API_URL}/api/rooms`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -46,7 +46,7 @@ function Dashboard() {
         setBookedRooms(booked);
 
         const bookingResponse = await fetch(
-          "http://localhost:8090/api/bookings",
+          `${import.meta.env.VITE_API_URL}/api/bookings`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

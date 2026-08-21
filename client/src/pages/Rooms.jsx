@@ -11,7 +11,7 @@ function Rooms() {
         try {
             const token = localStorage.getItem("token");
 
-            const response = await fetch("http://localhost:8090/api/rooms", {
+            const response = await fetch(`${import.meta.env.VITE_API_URL}/api/rooms`, {
                 headers: {
                     Authorization: `Bearer ${token}`,
                 },
@@ -46,7 +46,7 @@ function Rooms() {
             const token = localStorage.getItem("token");
 
             const response = await fetch(
-                `http://localhost:8090/api/rooms/${id}`,
+              `${import.meta.env.VITE_API_URL}/api/rooms/${id}`,
                 {
                     method: "DELETE",
                     headers: {

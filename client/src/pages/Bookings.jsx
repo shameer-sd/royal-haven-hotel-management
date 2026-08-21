@@ -12,7 +12,7 @@ function Bookings() {
             const token = localStorage.getItem("token");
 
             const response = await fetch(
-                "http://localhost:8090/api/bookings",
+                `${import.meta.env.VITE_API_URL}/api/bookings`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`,
@@ -41,7 +41,7 @@ function Bookings() {
             const token = localStorage.getItem("token");
 
             const response = await fetch(
-                `http://localhost:8090/api/bookings/${id}`,
+                `${import.meta.env.VITE_API_URL}/api/bookings/${id}`,
                 {
                     method: "PUT",
                     headers: {
